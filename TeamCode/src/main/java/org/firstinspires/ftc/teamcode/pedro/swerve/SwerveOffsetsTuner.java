@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  */
 @SuppressWarnings("unused")
 @TeleOp
-@Disabled
 public class SwerveOffsetsTuner extends OpMode {
     boolean debugStringEnabled = false;
     Follower follower;

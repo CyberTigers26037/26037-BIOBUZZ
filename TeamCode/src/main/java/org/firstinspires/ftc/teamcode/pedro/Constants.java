@@ -89,7 +89,7 @@ public class Constants {
                 c.analogMinVoltage.set(0.006);
                 c.analogMaxVoltage.set(3.212);
                 c.podOffset.set(Vector2D.cartesian(1675,1515 ));
-                c.angleOffsetRad.set(Math.toRadians(274));
+                c.angleOffsetRad.set(Math.toRadians(277.9));
                 c.encoderReversed.set(true);
             }
     );
@@ -106,7 +106,7 @@ public class Constants {
                 c.analogMinVoltage.set(0.004);
                 c.analogMaxVoltage.set(3.199);
                 c.podOffset.set(Vector2D.cartesian(1675,-1515 ));
-                c.angleOffsetRad.set(Math.toRadians(218.6));
+                c.angleOffsetRad.set(Math.toRadians(218.7));
                 c.encoderReversed.set(true);
             }
     );
@@ -123,7 +123,7 @@ public class Constants {
                 c.analogMinVoltage.set(0.004);
                 c.analogMaxVoltage.set(3.199);
                 c.podOffset.set(Vector2D.cartesian(-1675,1515 ));
-                c.angleOffsetRad.set(Math.toRadians(299));
+                c.angleOffsetRad.set(Math.toRadians(301.5));
                 c.encoderReversed.set(true);
             }
     );
@@ -140,7 +140,7 @@ public class Constants {
                 c.analogMinVoltage.set(0.002);
                 c.analogMaxVoltage.set(3.219);
                 c.podOffset.set(Vector2D.cartesian(-1675,-1515 ));
-                c.angleOffsetRad.set(Math.toRadians(322.9));
+                c.angleOffsetRad.set(Math.toRadians(334.4));
                 c.encoderReversed.set(true);
             }
     );
