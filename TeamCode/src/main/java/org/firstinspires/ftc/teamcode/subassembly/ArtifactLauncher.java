@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subassembly;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.Range;
 
@@ -27,8 +28,11 @@ public class ArtifactLauncher {
     }
 
 
-    public ArtifactLauncher(HardwareMap hwMap, String devicename) {
+    public ArtifactLauncher(HardwareMap hwMap, String devicename, boolean isMotorReversed) {
         flywheelMotor = hwMap.get(DcMotorEx.class, devicename);
+        if (isMotorReversed) {
+            flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        }
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheelMotor.setVelocityPIDFCoefficients(10, 3, 0, 0);
         flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);

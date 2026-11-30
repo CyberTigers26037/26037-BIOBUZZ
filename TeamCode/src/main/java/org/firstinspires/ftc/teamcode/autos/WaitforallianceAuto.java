@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.SleepCommand;
 import org.firstinspires.ftc.teamcode.subassembly.HiveTargeting;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
+import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 import org.firstinspires.ftc.teamcode.subassembly.TurretSystem;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
@@ -32,6 +33,7 @@ public class WaitforallianceAuto extends OpMode {
     private TurretSystem launcher;
     private TransferSystem transfer;
     private HiveTargeting hiveTargeting;
+    private Scrabbler scrabbler;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     protected boolean isBlueAlliance;
@@ -49,7 +51,7 @@ public class WaitforallianceAuto extends OpMode {
 
     // Path methods
     private Path startToArmDrop() {
-        return curve(startPose, controlPoint1, armDropPose).linear(startPose, armDropPose);
+        return line(startPose, armDropPose).linear(startPose, armDropPose);
     }
 
     private Path armDropTointakeFlower() {
@@ -76,15 +78,16 @@ public class WaitforallianceAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
            //     new SleepCommand(15.0),
+                follow(follower, startToArmDrop()),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 transfer.getStartTransferCommand(),
                 startAutoTarget(),
-                //transfer.getStartTransferCommand(),
-                //  intake.getStartIntakeCommand(),
+                transfer.getStartTransferCommand(),
+                intake.getStartIntakeCommand(),
                 new SleepCommand(1.0),
                 launcher.getStopLauncherCommand(),
-                follow(follower, startToArmDrop()),
+               // scrabbler.getLowerCommand(),
                 follow(follower, armDropTointakeFlower()),
                 new SleepCommand(2.0),
               //  follow(follower, intakeFlowerTolaunch()),
@@ -102,7 +105,7 @@ public class WaitforallianceAuto extends OpMode {
         if (isBlueAlliance) {
             startPose = poseFactory.of(108, 9, 90);
             armDropPose = poseFactory.of(94, 27, 90);
-            intakeFlower = poseFactory.of(94, 20, 270);
+            intakeFlower = poseFactory.of(92, 20, 270);
             launch = poseFactory.of(83, 13, 90);
             parkPose = poseFactory.of(129, 23, 180);
             controlPoint1 = poseFactory.of(118, 35, 90);
