@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.SleepCommand;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
+import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 import org.firstinspires.ftc.teamcode.subassembly.TurretSystem;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
@@ -32,6 +33,8 @@ public class NextToGardenAuto extends OpMode {
     private TransferSystem transfer;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private HiveTargeting hiveTargeting;
+    private Scrabbler scrabbler;
+
     protected boolean isBlueAlliance;
 
 
@@ -72,6 +75,7 @@ public class NextToGardenAuto extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
+                follow(follower, startToArmDrop()),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
@@ -79,10 +83,10 @@ public class NextToGardenAuto extends OpMode {
                 transfer.getStartTransferCommand(),
                 intake.getStartIntakeCommand(),
                 new SleepCommand(3.0),
-                follow(follower, startToArmDrop()),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
+                scrabbler.getRaiseCommand(),
                 follow(follower,armDropToGarden()),
                 intake.getStartIntakeCommand(),
                 follow(follower, gardenToGardenIntake()),
