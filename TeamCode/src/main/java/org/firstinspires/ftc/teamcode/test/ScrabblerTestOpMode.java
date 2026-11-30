@@ -11,7 +11,8 @@ public class ScrabblerTestOpMode extends OpMode {
 
     @Override
     public void init() {
-        this.scrabbler = new Scrabbler(hardwareMap);
+        scrabbler = new Scrabbler(hardwareMap);
+        scrabbler.zero();
     }
 
     @Override
@@ -24,11 +25,11 @@ public class ScrabblerTestOpMode extends OpMode {
             scrabbler.raise();
         }
 
-        if (gamepad1.dpad_up) {
+        if (gamepad1.dpadUpWasPressed()) {
             scrabbler.adjustAngle(+ 1);
         }
 
-        if (gamepad1.dpad_down) {
+        if (gamepad1.dpadDownWasPressed()) {
             scrabbler.adjustAngle(-1);
         }
         telemetry.addData("angle", scrabbler.getAngle());

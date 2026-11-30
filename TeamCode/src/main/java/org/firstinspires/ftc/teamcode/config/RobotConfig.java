@@ -29,6 +29,11 @@ public class RobotConfig {
     private static GoBildaPinpointDriver.EncoderDirection yPodDirection;
     private static ForesightConfig foresightConfig;
 
+    private static int scrabblerUpAngle = 180;
+    private static int scrabblerDownAngle = 180;
+    private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
+
+
     @SuppressWarnings("unused")
     public static String getRobotName() {
         init();
@@ -97,6 +102,8 @@ public class RobotConfig {
                 }
         );
 
+        scrabblerUpAngle = 180;
+        scrabblerDownAngle = 180;
     }
 
     private static void initMillenniumStarterRobot() {
@@ -222,6 +229,9 @@ public class RobotConfig {
                     c.naturalStrafeDeceleration.set(49.609008938604696);
                 }
         );
+
+        scrabblerUpAngle = 80;
+        scrabblerDownAngle = 246;
     }
 
     public static boolean isSwerveChassis() {
@@ -286,5 +296,23 @@ public class RobotConfig {
         init();
 
         return mecanumFrontRightMotorDirection;
+    }
+
+    public static int getScrabblerUpAngle() {
+        init();
+
+        return scrabblerUpAngle;
+    }
+
+    public static int getScrabblerDownAngle() {
+        init();
+
+        return scrabblerDownAngle;
+    }
+
+    public static int getScrabblerZeroAngle() {
+        init();
+
+        return scrabblerZeroAngle;
     }
 }
