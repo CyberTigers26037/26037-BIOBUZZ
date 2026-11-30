@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subassembly.HiveTargeting;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
+import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 import org.firstinspires.ftc.teamcode.subassembly.TurretSystem;
 
@@ -65,6 +66,7 @@ public class CompetitionTeleOp extends OpMode {
     private ElapsedTime loopTimer;
     private long loopCount;
 
+    private Scrabbler scrabbler;
     private Intake intake;
     private Follower follower;
     private TurretSystem turretSystem;
@@ -98,6 +100,7 @@ public class CompetitionTeleOp extends OpMode {
         follower.setPose(OpModeStorage.autonomousEndPose != null ? OpModeStorage.autonomousEndPose: start);
         turretSystem = new TurretSystem(hardwareMap);
         intake = new Intake(hardwareMap);
+        scrabbler = new Scrabbler(hardwareMap);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
         transferSystem = new TransferSystem(hardwareMap);
         numberPlateSensor = new NumberPlateSensor(hardwareMap);
@@ -159,7 +162,7 @@ public class CompetitionTeleOp extends OpMode {
 
     }
 
-    private void processDriver(){
+    private void processDriver() {
         if(gamepad1.left_stick_button && gamepad1.right_stick_button) {
             relocalize();
         }
@@ -175,6 +178,16 @@ public class CompetitionTeleOp extends OpMode {
                 intake.stop();
             }
         }
+
+        if(gamepad1.bWasPressed()){
+            scrabbler.lower();
+        }
+        else if(gamepad1.bWasReleased()) {
+            scrabbler.raise();
+        }
+
+
+
 
     }
 
