@@ -19,19 +19,17 @@ public class LauncherTurret {
     private boolean initialized;
     private final RTPAxon turretServo;
     private final ArtifactLauncher launcher;
-    private final String deviceName;
 
-    public LauncherTurret(HardwareMap hardwareMap, String devName) {
-        deviceName = devName;
-        limitSwitch = hardwareMap.get(DigitalChannel.class, "turretSwitch" + deviceName);
+    public LauncherTurret(HardwareMap hardwareMap, boolean isMotorReversed) {
+        limitSwitch = hardwareMap.get(DigitalChannel.class, "turretSwitch");
         limitSwitch.setMode(DigitalChannel.Mode.INPUT);
-        CRServo servo = hardwareMap.get(CRServo.class, "turretServo" + deviceName);
-        AnalogInput encoder = hardwareMap.get(AnalogInput.class, "turretEncoder" + deviceName);
+        CRServo servo = hardwareMap.get(CRServo.class, "turretServo");
+        AnalogInput encoder = hardwareMap.get(AnalogInput.class, "turretEncoder");
 
-        turretServo = new RTPAxon(servo, encoder, 0, false, devName);
+        turretServo = new RTPAxon(servo, encoder, 0, false, "");
         turretServo.setMaxPower(1.0);
         turretServo.setPidCoeffs(0.007, 0.00041, 0.0002);
-        launcher = new ArtifactLauncher(hardwareMap,"flywheelMotor" + deviceName);
+        launcher = new ArtifactLauncher(hardwareMap,"flywheelMotor", isMotorReversed);
         init();
     }
     public void init(){
@@ -106,13 +104,13 @@ public class LauncherTurret {
     public void outputTelemetry(Telemetry telemetry) {
         if (isError){
             telemetry.setDisplayFormat(Telemetry.DisplayFormat.HTML);
-            telemetry.addData("WARNING TURRET " + deviceName, "<h1><font color ='red'>TURRET LIMIT SWITCH PRESSED</font></h1>");
+            telemetry.addData("WARNING TURRET", "<h1><font color ='red'>TURRET LIMIT SWITCH PRESSED</font></h1>");
         }
         if (DebugConfig.isDebugEnabled()) {
-            telemetry.addData("limitSwitch" + deviceName, limitSwitch.getState());
-            telemetry.addData("isInitialized" + deviceName, isInitialized());
-            telemetry.addData("turretRpm" + deviceName, launcher.getFlywheelRpm());
-            telemetry.addData("actualTurretRpm" + deviceName, launcher.getMotorRpm());
+            telemetry.addData("limitSwitch", limitSwitch.getState());
+            telemetry.addData("isInitialized", isInitialized());
+            telemetry.addData("turretRpm", launcher.getFlywheelRpm());
+            telemetry.addData("actualTurretRpm", launcher.getMotorRpm());
         }
         telemetry.addLine(turretServo.log());
     }

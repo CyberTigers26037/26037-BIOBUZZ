@@ -12,26 +12,21 @@ import org.firstinspires.ftc.teamcode.config.DebugConfig;
 
 
 public class TurretSystem {
-    private LauncherTurret launcherTurretNectar;
-    private final LauncherTurret launcherTurretPollen;
+
+    private final LauncherTurret launcherTurret;
     private final Command startLauncherCommand;
     private final Command stopLauncherCommand;
     private final Command waitForLauncherInitCommand;
     private final ElapsedTime loopTimer = new ElapsedTime();
     private double turretAngle = 90;
 
-    private final boolean nectarLauncherEnabled = false;
-
     public TurretSystem (HardwareMap hardwareMap) {
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar = new LauncherTurret(hardwareMap, "Nectar");
-        }
-        launcherTurretPollen = new LauncherTurret(hardwareMap, "Pollen");
+        launcherTurret = new LauncherTurret(hardwareMap, true);
 
         startLauncherCommand = instant(this::startLauncher);
         stopLauncherCommand = instant(this::stopLauncher);
         waitForLauncherInitCommand = Command.build()
-                .setDone(launcherTurretPollen::isInitialized);
+                .setDone(launcherTurret::isInitialized);
     }
 
     public void loop (double joystickAmount) {
@@ -41,55 +36,41 @@ public class TurretSystem {
             turretAngle += joystickAmount * 90 * dt;
             turretAngle = Range.clip(turretAngle, 0, 180);
         }
-
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar.setTurretAngle(turretAngle);
-            launcherTurretNectar.loop();
-        }
-        launcherTurretPollen.setTurretAngle(turretAngle);
-        launcherTurretPollen.loop();
+        launcherTurret.setTurretAngle(turretAngle);
+        launcherTurret.loop();
     }
 
 
     public int getMotorRpm(){
-        return launcherTurretPollen.getMotorRpm();
+        return launcherTurret.getMotorRpm();
     }
 
     public void toggleLauncher() {
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar.toggleLauncher();
-        }
-        launcherTurretPollen.toggleLauncher();
+        launcherTurret.toggleLauncher();
     }
 
     public void startLauncher() {
-        launcherTurretPollen.startLauncher();
+        launcherTurret.startLauncher();
     }
 
     public void stopLauncher() {
-        launcherTurretPollen.stopLauncher();
+        launcherTurret.stopLauncher();
     }
 
     public void adjustLauncherRpm(int amount) {
-        int currpm = launcherTurretPollen.getLauncherRpm();
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar.setLauncherRpm(currpm + amount);
-        }
-        launcherTurretPollen.setLauncherRpm(currpm + amount);
+        int currpm = launcherTurret.getLauncherRpm();
+        launcherTurret.setLauncherRpm(currpm + amount);
     }
 
     public void setLauncherRpm(int rpm) {
-        launcherTurretPollen.setLauncherRpm(rpm);
+        launcherTurret.setLauncherRpm(rpm);
     }
 
     public void outputTelemetry(Telemetry telemetry) {
         if(DebugConfig.isDebugEnabled()) {
             telemetry.addData("turretangle", turretAngle);
         }
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar.outputTelemetry(telemetry);
-        }
-        launcherTurretPollen.outputTelemetry(telemetry);
+        launcherTurret.outputTelemetry(telemetry);
     }
 
     public void setAngle(double angle) {
@@ -105,13 +86,10 @@ public class TurretSystem {
         } else if(distanceToTarget > 50) {
             newRpm = 3200;
         }
-        if(nectarLauncherEnabled) {
-            launcherTurretNectar.setLauncherRpm(newRpm);
-        }
-        launcherTurretPollen.setLauncherRpm(newRpm);
+        launcherTurret.setLauncherRpm(newRpm);
     }
     public boolean isPollenLauncherAtTargetRpm(){
-        return (Math.abs(launcherTurretPollen.getLauncherRpm() - launcherTurretPollen.getMotorRpm()) < 300);
+        return (Math.abs(launcherTurret.getLauncherRpm() - launcherTurret.getMotorRpm()) < 300);
     }
 
     public Command getStartLauncherCommand() {
