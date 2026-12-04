@@ -17,6 +17,8 @@ public class Scrabbler {
     private final AxonServo servo;
     private final Command lowerCommand;
     private final Command raiseCommand;
+    private boolean isRunning;
+
     public Scrabbler(HardwareMap hardwareMap) {
         Servo servo = hardwareMap.get(Servo.class, "scrabbler");
         this.servo = new AxonServo(servo, null, false);
@@ -30,10 +32,12 @@ public class Scrabbler {
 
     public void raise() {
         servo.setTargetAngle(UP_ANGLE);
+        isRunning = false;
     }
 
     public void lower() {
         servo.setTargetAngle(DOWN_ANGLE);
+        isRunning = true;
     }
 
     public void adjustAngle(double amount) {
@@ -48,6 +52,10 @@ public class Scrabbler {
     }
     public Command getRaiseCommand(){
         return raiseCommand;
+    }
+
+    public boolean isRunning() {
+        return isRunning;
     }
 }
 
