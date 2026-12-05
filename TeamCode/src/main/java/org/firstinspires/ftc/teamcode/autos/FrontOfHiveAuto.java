@@ -38,33 +38,33 @@ public class FrontOfHiveAuto extends OpMode {
 
     // Poses
     private Pose startPose;
-    private Pose armDropPose;
+    private Pose controlepoint1;
     private Pose medianPose;
     private Pose parkPose;
 
     // Path methods
-    private Path startToArmDrop() {
-        return line(startPose, armDropPose).linear(startPose, armDropPose);
+    private Path startPoseTomedianPose() {
+        return line(startPose, medianPose).linear(startPose, medianPose);
     }
 
-    private Path armDropToPark() {
-        return curve(armDropPose, medianPose, parkPose).linear(armDropPose, parkPose);
+    private Path medianposeToParkpose() {
+        return curve(medianPose, controlepoint1, parkPose).linear(medianPose, parkPose);
     }
 
     private Command autoRoutine() {
         return sequential(
-                //follow(follower, startToArmDrop()),
                 scrabbler.getRaiseCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
-                new SleepCommand(1.0),
+                new SleepCommand(4.0),
                 transfer.getStartTransferCommand(),
                 intake.getStartIntakeCommand(),
                 new SleepCommand(3.0),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
-                follow(follower, armDropToPark())
+                follow(follower, startPoseTomedianPose()),
+                follow(follower, medianposeToParkpose())
 
         );
     }
@@ -72,14 +72,14 @@ public class FrontOfHiveAuto extends OpMode {
     private void setUpPoses() {
         if (isBlueAlliance) {
             startPose = poseFactory.of(82, 131, 270);
-            armDropPose = poseFactory.of(82, 127, 270);
-            medianPose = poseFactory.of(132, 96, 270);
-            parkPose = poseFactory.of(129, 48, 270);
+            medianPose = poseFactory.of(117, 73, 270);
+            parkPose = poseFactory.of(128, 45, 270);
+            controlepoint1 = poseFactory.of(109, 103, 270);
         } else {
-            startPose = poseFactory.of(62, 13, 90);
-            armDropPose = poseFactory.of(62, 17, 90);
-            medianPose = poseFactory.of(12, 48, 90);
-            parkPose = poseFactory.of(14, 96, 90);
+            startPose = poseFactory.of(59.5, 10.5, 90);
+            medianPose = poseFactory.of(9.5, 45.5, 90);
+            parkPose = poseFactory.of(12.5, 93.5, 90);
+            controlepoint1 = poseFactory.of(12.5, 93.5, 90);
         }
     }
 
@@ -98,7 +98,7 @@ public class FrontOfHiveAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(3200);
+        launcher.setLauncherRpm(4950);
         scrabbler = new Scrabbler(hardwareMap);
     }
 

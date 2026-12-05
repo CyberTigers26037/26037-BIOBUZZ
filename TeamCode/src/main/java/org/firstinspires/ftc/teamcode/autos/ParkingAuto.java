@@ -16,7 +16,9 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.SleepCommand;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
+import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 
 @Autonomous
 public class ParkingAuto extends OpMode {
@@ -27,35 +29,31 @@ public class ParkingAuto extends OpMode {
 
     // Poses
     private Pose startPose;
-    private Pose armDropPose;
 
     private  Pose parkPose;
+    private Scrabbler scrabbler;
 
     // Path methods
-    private Path startToArmDrop() {
-        return line(startPose, armDropPose).linear(startPose, armDropPose);
-    }
-    private Path armDropToPark() {
-        return line(armDropPose, parkPose).linear(armDropPose, parkPose);
+    private Path startToparkpose() {
+        return line(startPose, parkPose).linear(startPose, parkPose);
     }
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToArmDrop()),
-                follow(follower, armDropToPark())
+                scrabbler.getRaiseCommand(),
+                new SleepCommand(1.0),
+                follow(follower, startToparkpose())
         );
     }
 
 
     private void setUpPoses() {
         if(isBlueAlliance) {
-            startPose = poseFactory.of(120, 9, 90);
-            armDropPose = poseFactory.of(120, 13, 90);
-            parkPose = poseFactory.of(130, 22, 90);
+            startPose = poseFactory.of(128, 9, 90);
+            parkPose = poseFactory.of(149, 23, 90);
         }
         else {
             startPose = poseFactory.of(24, 135, 270);
-            armDropPose = poseFactory.of(24, 131, 270);
             parkPose = poseFactory.of(14, 122, 270);
         }
     }
@@ -72,6 +70,7 @@ public class ParkingAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
+        scrabbler = new Scrabbler(hardwareMap);
     }
 
     @Override
