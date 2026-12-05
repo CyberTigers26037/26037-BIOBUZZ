@@ -19,6 +19,7 @@ import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.SleepCommand;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
+import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 import org.firstinspires.ftc.teamcode.subassembly.TurretSystem;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
@@ -29,6 +30,7 @@ public class FrontOfHiveAuto extends OpMode {
     private Intake intake;
     private TurretSystem launcher;
     private TransferSystem transfer;
+    private Scrabbler scrabbler;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     protected boolean isBlueAlliance;
@@ -51,13 +53,14 @@ public class FrontOfHiveAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
+                //follow(follower, startToArmDrop()),
+                scrabbler.getRaiseCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 new SleepCommand(1.0),
                 transfer.getStartTransferCommand(),
                 intake.getStartIntakeCommand(),
                 new SleepCommand(3.0),
-                follow(follower, startToArmDrop()),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
@@ -96,6 +99,7 @@ public class FrontOfHiveAuto extends OpMode {
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
         launcher.setLauncherRpm(3200);
+        scrabbler = new Scrabbler(hardwareMap);
     }
 
     @Override

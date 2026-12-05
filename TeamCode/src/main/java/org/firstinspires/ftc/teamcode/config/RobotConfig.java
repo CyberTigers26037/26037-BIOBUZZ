@@ -231,7 +231,7 @@ public class RobotConfig {
         );
 
         scrabblerUpAngle = 80;
-        scrabblerDownAngle = 246;
+        scrabblerDownAngle = 243;
     }
 
     public static boolean isSwerveChassis() {
