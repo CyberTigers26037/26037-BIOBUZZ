@@ -14,7 +14,7 @@ public class ArtifactLauncher {
     private int flywheelRpm = 3500;
     public boolean isRunning;
     private static final int MIN_RPM =  2000;
-    private static final int MAX_RPM = 4500;
+    private static final int MAX_RPM = 6000;
     private static final double MOTOR_TICKS_PER_REVOLUTION = 28;
     private static final double SECONDS_PER_MINUTE = 60;
 
@@ -79,11 +79,6 @@ public class ArtifactLauncher {
             flywheelMotor.setVelocity(rpmToTps(flywheelRpm));
         }
     }
-
-
-
-
-
 
     public boolean isLauncherAboveMinSpeed() {
         return getMotorRpm() > MIN_RPM;

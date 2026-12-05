@@ -29,8 +29,8 @@ public class RobotConfig {
     private static GoBildaPinpointDriver.EncoderDirection yPodDirection;
     private static ForesightConfig foresightConfig;
 
-    private static int scrabblerUpAngle = 180;
-    private static int scrabblerDownAngle = 180;
+    private static int scrabblerUpAngle = 84;
+    private static int scrabblerDownAngle = 247;
     private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
 
 
@@ -101,9 +101,6 @@ public class RobotConfig {
                     c.naturalStrafeDeceleration.set(58.61634081124436);
                 }
         );
-
-        scrabblerUpAngle = 180;
-        scrabblerDownAngle = 180;
     }
 
     private static void initMillenniumStarterRobot() {

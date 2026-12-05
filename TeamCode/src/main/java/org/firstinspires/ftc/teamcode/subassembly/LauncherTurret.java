@@ -109,9 +109,9 @@ public class LauncherTurret {
         if (DebugConfig.isDebugEnabled()) {
             telemetry.addData("limitSwitch", limitSwitch.getState());
             telemetry.addData("isInitialized", isInitialized());
-            telemetry.addData("turretRpm", launcher.getFlywheelRpm());
-            telemetry.addData("actualTurretRpm", launcher.getMotorRpm());
         }
+        telemetry.addData("turretRpm", launcher.getFlywheelRpm());
+        telemetry.addData("actualTurretRpm", launcher.getMotorRpm());
         telemetry.addLine(turretServo.log());
     }
 }
