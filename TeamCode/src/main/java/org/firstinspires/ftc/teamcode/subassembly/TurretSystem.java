@@ -48,6 +48,9 @@ public class TurretSystem {
     public void toggleLauncher() {
         launcherTurret.toggleLauncher();
     }
+    public boolean isLauncherRunning() {
+        return launcherTurret.isLauncherRunning();
+    }
 
     public void startLauncher() {
         launcherTurret.startLauncher();

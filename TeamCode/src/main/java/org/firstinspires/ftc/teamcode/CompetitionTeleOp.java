@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subassembly.GamepadRumbler;
 import org.firstinspires.ftc.teamcode.subassembly.HiveTargeting;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
@@ -75,6 +76,7 @@ public class CompetitionTeleOp extends OpMode {
     private TransferSystem transferSystem;
 
     private NumberPlateSensor numberPlateSensor;
+    private GamepadRumbler gamepadRumbler;
 
     private List<LynxModule> allHubs;
 
@@ -103,6 +105,7 @@ public class CompetitionTeleOp extends OpMode {
         intake = new Intake(hardwareMap);
         scrabbler = new Scrabbler(hardwareMap);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
+        gamepadRumbler = new GamepadRumbler();
         transferSystem = new TransferSystem(hardwareMap);
         loopTimer = new ElapsedTime();
         allHubs = hardwareMap.getAll(LynxModule.class);
@@ -145,15 +148,12 @@ public class CompetitionTeleOp extends OpMode {
             transferSystem.stopPollenTransfer();
         }
 
-        if (gamepad2.leftBumperWasPressed()) {
+        if (gamepad2.leftBumperWasPressed() || gamepad2.rightBumperWasPressed()) {
             turretSystem.toggleLauncher();
+            if (turretSystem.isLauncherRunning()) {
+                gamepadRumbler.launcherOn(gamepad2);
+            }
         }
-
-        if (gamepad2.rightBumperWasPressed()) {
-            turretSystem.toggleLauncher();
-        }
-
-
 
         if (gamepad2.dpadUpWasPressed()) {
             turretSystem.adjustLauncherRpm(+ 100);
