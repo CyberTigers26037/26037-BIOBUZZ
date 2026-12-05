@@ -32,6 +32,7 @@ public class RobotConfig {
     private static int scrabblerUpAngle = 84;
     private static int scrabblerDownAngle = 247;
     private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
+    private static double turretOffsetAngle = -1.8;
 
 
     @SuppressWarnings("unused")
@@ -311,5 +312,11 @@ public class RobotConfig {
         init();
 
         return scrabblerZeroAngle;
+    }
+
+    public static double getTurretOffsetAngle() {
+        init();
+
+        return turretOffsetAngle;
     }
 }

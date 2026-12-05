@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.config.DebugConfig;
+import org.firstinspires.ftc.teamcode.config.RobotConfig;
 import org.firstinspires.ftc.teamcode.servos.RTPAxon;
 
 @SuppressWarnings("unused")
@@ -64,6 +65,8 @@ public class LauncherTurret {
     }
     public void setTurretAngle(double angle) {
         if (!initialized) return;
+
+        angle += RobotConfig.getTurretOffsetAngle();
 
         turretServo.setTargetRotation(angle * SERVO_DEG_PER_TURRET_DEG);
     }

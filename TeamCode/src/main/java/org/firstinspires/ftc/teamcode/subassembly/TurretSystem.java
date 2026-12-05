@@ -79,12 +79,12 @@ public class TurretSystem {
     }
 
     public void adjustRpmForDistance(double distanceToTarget) {
-        int newRpm = 3200;
+        int newRpm = 3800;
 
         if (distanceToTarget > 60) {
-            newRpm = 3500;
+            newRpm = 3800;
         } else if(distanceToTarget > 50) {
-            newRpm = 3200;
+            newRpm = 3800;
         }
         launcherTurret.setLauncherRpm(newRpm);
     }

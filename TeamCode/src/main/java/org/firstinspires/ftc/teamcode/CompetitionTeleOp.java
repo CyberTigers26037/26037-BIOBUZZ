@@ -8,7 +8,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.config.DebugConfig;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subassembly.HiveTargeting;
 import org.firstinspires.ftc.teamcode.subassembly.Intake;
@@ -83,7 +82,6 @@ public class CompetitionTeleOp extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(135,135, 270);
     private final Pose blueRelocalizationPose = poseFactory.of(135,9, 90);
 
     private final Pose redRelocalizationPose = poseFactory.of(9,135, 270);
@@ -97,14 +95,15 @@ public class CompetitionTeleOp extends OpMode {
     }
     @Override
     public void init() {
+        numberPlateSensor = new NumberPlateSensor(hardwareMap);
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(OpModeStorage.autonomousEndPose != null ? OpModeStorage.autonomousEndPose: start);
+        follower.setPose(OpModeStorage.autonomousEndPose != null ? OpModeStorage.autonomousEndPose: getDefaultStartPose());
         turretSystem = new TurretSystem(hardwareMap);
         intake = new Intake(hardwareMap);
         scrabbler = new Scrabbler(hardwareMap);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
         transferSystem = new TransferSystem(hardwareMap);
-        numberPlateSensor = new NumberPlateSensor(hardwareMap);
         loopTimer = new ElapsedTime();
         allHubs = hardwareMap.getAll(LynxModule.class);
         for (LynxModule hub : allHubs) {
@@ -112,6 +111,13 @@ public class CompetitionTeleOp extends OpMode {
         }
 
 
+    }
+
+    private Pose getDefaultStartPose() {
+        if (numberPlateSensor.isNumberPlateBlue()) {
+            return blueRelocalizationPose;
+        }
+        return redRelocalizationPose;
     }
 
     private void processGunner(){
