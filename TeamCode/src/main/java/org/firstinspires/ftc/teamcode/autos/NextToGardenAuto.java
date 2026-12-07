@@ -42,7 +42,6 @@ public class NextToGardenAuto extends OpMode {
 
     // Poses
     private Pose startPose;
-    private Pose armDropPose;
     private Pose parkPose;
     private Pose garden;
     private Pose gardenIntake;
@@ -50,11 +49,8 @@ public class NextToGardenAuto extends OpMode {
 
 
     // Path methods
-    private Path startToArmDrop() {
-        return line(startPose, armDropPose).linear(startPose, armDropPose);
-    }
-    private Path armDropToGarden(){
-        return line(armDropPose, garden).linear(armDropPose, garden);
+    private Path startToGarden() {
+        return line(startPose, garden).linear(startPose, garden);
     }
     private Path gardenToGardenIntake(){
         return line(garden, gardenIntake).linear(garden, gardenIntake);
@@ -75,7 +71,7 @@ public class NextToGardenAuto extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToArmDrop()),
+                scrabbler.getRaiseCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
@@ -86,21 +82,18 @@ public class NextToGardenAuto extends OpMode {
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
-                scrabbler.getRaiseCommand(),
-                follow(follower,armDropToGarden()),
+                follow(follower, startToGarden()),
                 intake.getStartIntakeCommand(),
                 follow(follower, gardenToGardenIntake()),
                 new SleepCommand(3.0),
                 follow(follower, gardenIntakeToPark()),
                 intake.getStopIntakeCommand()
-
         );
     }
 
     private void setUpPoses() {
         if(isBlueAlliance) {
             startPose = poseFactory.of(109, 131, 270);
-            armDropPose = poseFactory.of(109, 119, 270);
             garden = poseFactory.of(131, 119, 90);
             gardenIntake = poseFactory.of(132, 126, 90);
             parkPose = poseFactory.of(129, 48, 270);
@@ -109,7 +102,6 @@ public class NextToGardenAuto extends OpMode {
         }
         else {
             startPose = poseFactory.of(32.5, 10.5, 90);
-            armDropPose = poseFactory.of(32.5, 22.5, 90);
             garden = poseFactory.of(10.5, 22.5, 270);
             gardenIntake = poseFactory.of(9.5, 15.5, 270);
             parkPose = poseFactory.of(10.5, 93.5, 90);
