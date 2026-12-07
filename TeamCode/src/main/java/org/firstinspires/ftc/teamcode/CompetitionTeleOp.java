@@ -16,6 +16,7 @@ import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
 import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 import org.firstinspires.ftc.teamcode.subassembly.TurretSystem;
+import org.firstinspires.ftc.teamcode.util.Timer;
 
 import java.util.List;
 
@@ -88,12 +89,15 @@ public class CompetitionTeleOp extends OpMode {
 
     private final Pose redRelocalizationPose = poseFactory.of(9,135, 270);
     private final DriveInputShaper driveShaper = new DriveInputShaper();
+    private final Timer opmodeTimer = new Timer (110);
+
 
     @Override
     public void start() {
         driveShaper.reset();
         loopTimer.reset();
         scrabbler.raise();
+        opmodeTimer.start();
     }
     @Override
     public void init() {
@@ -153,6 +157,11 @@ public class CompetitionTeleOp extends OpMode {
             if (turretSystem.isLauncherRunning()) {
                 gamepadRumbler.launcherOn(gamepad2);
             }
+        }
+        if (opmodeTimer.isExpired()) {
+            gamepadRumbler.timeToPark(gamepad2);
+            gamepadRumbler.timeToPark(gamepad1);
+            opmodeTimer.stop();
         }
 
         if (gamepad2.dpadUpWasPressed()) {
