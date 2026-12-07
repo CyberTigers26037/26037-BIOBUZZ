@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.autos;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -49,8 +50,10 @@ public class ParkingAuto extends OpMode {
 
     private void setUpPoses() {
         if(isBlueAlliance) {
-            startPose = poseFactory.of(128, 9, 90);
-            parkPose = poseFactory.of(149, 23, 90);
+            startPose = poseFactory.of(132, 8, 180);
+            parkPose = poseFactory.of(132, 19, 180);
+
+
         }
         else {
             startPose = poseFactory.of(24, 135, 270);
