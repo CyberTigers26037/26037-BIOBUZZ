@@ -4,11 +4,14 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class GamepadRumbler {
     Gamepad.RumbleEffect timeToParkEffect = new Gamepad.RumbleEffect.Builder()
-                .addStep(0.0, 1.0, 500)  //  Rumble right motor 100% for 500 mSec
-                .addStep(0.0, 0.0, 300)  //  Pause for 300 mSec
-                .addStep(1.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
-                .addStep(0.0, 0.0, 250)  //  Pause for 250 mSec
-                .addStep(1.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
+                .addStep(3.0, 0.0, 250)  //  Rumble right motor 100% for 500 mSec
+                .addStep(0.0, 3.0, 250)  //  Pause for 300 mSec
+                .addStep(3.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
+                .addStep(0.0, 3.0, 250)  //  Pause for 250 mSec
+                .addStep(3.0, 0.0, 250)  //  Rumble left motor 100% for 250 mSec
+                .addStep(0.0, 3.0, 250)
+                .addStep(3.0, 0.0, 250)
+                .addStep(0.0, 3.0, 250)
                 .build();
 
     public void launcherOn(Gamepad gamepad) {
