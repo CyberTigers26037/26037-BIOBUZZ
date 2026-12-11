@@ -9,7 +9,8 @@ import org.firstinspires.ftc.teamcode.util.Timer;
 
 @TeleOp
 public class GamepadRumblerTestOpMode extends OpMode {
-    private Timer opmodeTimer = new Timer (10);
+    private Timer opmodeTimer = new Timer (110);
+    private boolean launcherRunning = false;
     private GamepadRumbler gamepadRumbler;
     @Override
     public void init() {
@@ -20,8 +21,13 @@ public class GamepadRumblerTestOpMode extends OpMode {
     @Override
     public void loop() {
         if (gamepad2.leftBumperWasPressed() || gamepad2.rightBumperWasPressed()) {
-            gamepadRumbler.launcherOn(gamepad2);
-
+            launcherRunning = !launcherRunning;
+            if (launcherRunning) {
+                gamepadRumbler.launcherOn(gamepad2);
+            }
+            else {
+                gamepadRumbler.launcherOff(gamepad2);
+            }
         }
         if (opmodeTimer.isExpired()) {
             gamepadRumbler.timeToPark(gamepad2);

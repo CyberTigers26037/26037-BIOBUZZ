@@ -15,8 +15,11 @@ public class GamepadRumbler {
                 .build();
 
     public void launcherOn(Gamepad gamepad) {
-        gamepad.rumble(0.9, 0.9, 100);  // 200 mSec burst on left motor.
+        gamepad.rumble(0.2, 0.2, -1);  // 200 mSec burst on left motor.
 
+    }
+    public void launcherOff(Gamepad gamepad) {
+        gamepad.stopRumble();
     }
     public void timeToPark(Gamepad gamepad) {
         gamepad.runRumbleEffect(timeToParkEffect);
