@@ -157,6 +157,9 @@ public class CompetitionTeleOp extends OpMode {
             if (turretSystem.isLauncherRunning()) {
                 gamepadRumbler.launcherOn(gamepad2);
             }
+            else {
+                gamepadRumbler.launcherOff(gamepad2);
+            }
         }
         if (opmodeTimer.isExpired()) {
             gamepadRumbler.timeToPark(gamepad2);
