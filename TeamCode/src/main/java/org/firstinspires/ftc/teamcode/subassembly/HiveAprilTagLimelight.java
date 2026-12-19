@@ -120,7 +120,6 @@ public class HiveAprilTagLimelight{
 
             LLResult result = limelight.getLatestResult();
 
-            telemetry.addData("Tags:", "tagCount: %d, hiveUp: %b", tagCount, hiveUp);
             tagCount = 0;
 
             if (result != null && result.isValid()) {
@@ -140,10 +139,12 @@ public class HiveAprilTagLimelight{
 
                 telemetry.addData("Botpose", botpose.toString());
 
+                telemetry.addData("Tags:", "tagCount: %d, hiveUp: %b", tagCount, hiveUp);
+
                 // Access fiducial results
                 List<LLResultTypes.FiducialResult> fiducialResults = result.getFiducialResults();
                 for (LLResultTypes.FiducialResult fr : fiducialResults) {
-                    telemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees());
+                    telemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f, Color: %s", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees(), getColor(fr.getFiducialId()));
                     if (getColor ( fr.getFiducialId()).equals(this.color)) {tagCount ++;}
                 }
                 if (tagCount >= 1) {addHiveMeasurement(true);}

@@ -15,6 +15,7 @@ public class LimelightTestOpMode extends OpMode {
     @Override
     public void init() {
         limelight = new HiveAprilTagLimelight("blue");
+        limelight = new HiveAprilTagLimelight("red");
         limelight.init(hardwareMap);
     }
 

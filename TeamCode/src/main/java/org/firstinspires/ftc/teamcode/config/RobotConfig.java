@@ -73,8 +73,12 @@ public class RobotConfig {
 
         isSwerveChassis = true;
         isMecanumChassis = false;
-        xPodOffset = -128.0;
-        yPodOffset = -194.5;
+        // vvv CAD Offsets vvv
+//        xPodOffset = -128.0;
+//        yPodOffset = -194.5;
+        // vvv Manual Measurements vvv
+        xPodOffset = -120.0;
+        yPodOffset = -190.0;
         xPodDirection = GoBildaPinpointDriver.EncoderDirection.REVERSED;
         yPodDirection = GoBildaPinpointDriver.EncoderDirection.REVERSED;
         foresightConfig = new ForesightConfig(
