@@ -168,11 +168,11 @@ public class CompetitionTeleOp extends OpMode {
         }
 
         if (gamepad2.dpadUpWasPressed()) {
-            turretSystem.adjustLauncherRpm(+ 100);
+            turretSystem.adjustLauncherRpm(+ 25);
         }
 
         if (gamepad2.dpadDownWasPressed()) {
-            turretSystem.adjustLauncherRpm(- 100);
+            turretSystem.adjustLauncherRpm(- 25);
         }
 
         if (gamepad2.dpadLeftWasPressed()) {

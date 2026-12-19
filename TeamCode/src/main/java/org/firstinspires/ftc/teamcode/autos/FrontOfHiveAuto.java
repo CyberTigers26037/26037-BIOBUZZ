@@ -10,7 +10,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import static com.pedropathing.api.Paths.curve;
-import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -73,8 +72,8 @@ public class FrontOfHiveAuto extends OpMode {
 
         } else {
             startPose = poseFactory.of(59.5, 10.5, 90);
-            parkPose = poseFactory.of(12.5, 93.5, 90);
             controlepoint1 = poseFactory.of(12.5, 93.5, 90);
+            parkPose = poseFactory.of(12.5, 93.5, 90);
         }
     }
 
@@ -93,7 +92,7 @@ public class FrontOfHiveAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(3900);
+        launcher.setLauncherRpm(4000);
         scrabbler = new Scrabbler(hardwareMap);
     }
 

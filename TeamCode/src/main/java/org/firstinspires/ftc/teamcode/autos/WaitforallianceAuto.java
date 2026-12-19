@@ -7,7 +7,6 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 
@@ -61,17 +60,17 @@ public class WaitforallianceAuto extends OpMode {
         return line(armDropPose, flower).linear(armDropPose, flower);
     }
 
-    private Path flowerToflower2() {
+    private Path flowerToFlower2() {
         return line(flower,  flower2).linear(flower,  flower2);
     }
 
-    private Path flower2TointakeFlower() {
+    private Path flower2ToIntakeFlower() {
         return line(flower2,  intakeFlower).linear(flower2,  intakeFlower);
     }
     private Path intakeFlowerToFlower2(){
         return line(intakeFlower, flower2).linear(intakeFlower, flower2);
     }
-    private Path flower2Tolaunch() {
+    private Path flower2ToLaunch() {
         return line(flower2,  launch).linear(flower2,  launch);
     }
     private Path launchToparkPose() {
@@ -90,12 +89,12 @@ public class WaitforallianceAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-               // new SleepCommand(10.0),
                 scrabbler.getRaiseCommand(),
+                new SleepCommand(7.0),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
-                new SleepCommand(1.0),
+                new SleepCommand(3.0),
                 transfer.getStartTransferCommand(),
                 intake.getStartIntakeCommand(),
                 new SleepCommand(2.0),
@@ -104,24 +103,26 @@ public class WaitforallianceAuto extends OpMode {
                 transfer.getStopTransferCommand(),
                 intake.getStopIntakeCommand(),
                 follow(follower, armDropToFlower()),
-                follow(follower, flowerToflower2()),
+                follow(follower, flowerToFlower2()),
                 scrabbler.getLowerCommand(),
                 new SleepCommand(0.5),
-                follow(follower, flower2TointakeFlower()),
+                follow(follower, flower2ToIntakeFlower()),
                 intake.getStartIntakeCommand(),
                 new SleepCommand(2.0),
                 follow(follower, intakeFlowerToFlower2()),
-                follow(follower, flower2TointakeFlower()),
+                follow(follower, flower2ToIntakeFlower()),
+                new SleepCommand(1.0),
                 follow(follower, intakeFlowerToFlower2()),
+                new SleepCommand(1.0),
                 intake.getStopIntakeCommand(),
                 scrabbler.getRaiseCommand(),
-                follow(follower, flower2Tolaunch()),
+                follow(follower, flower2ToLaunch()),
                 startAutoTarget(),
                 launcher.getStartLauncherCommand(),
-                new SleepCommand(1.0),
-                transfer.getStartTransferCommand(),
-                intake.getStartIntakeCommand(),
                 new SleepCommand(2.0),
+                intake.getStartIntakeCommand(),
+                transfer.getStartTransferCommand(),
+                new SleepCommand(3.0),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
@@ -136,15 +137,16 @@ public class WaitforallianceAuto extends OpMode {
             flower = poseFactory.of(90, 34, 270);
             flower2 = poseFactory.of(90, 25, 270);
             intakeFlower = poseFactory.of(90, 17, 270);
-            launch = poseFactory.of(83, 19, 90);
+            launch = poseFactory.of(83, 23, 90);
             parkPose = poseFactory.of(129, 23, 180);
 
         } else {
             startPose = poseFactory.of(35.5, 132.5, 270);
             armDropPose = poseFactory.of(35.5, 123.5, 270);
-            flower = poseFactory.of(49.5, 123.5, 270);
+            flower = poseFactory.of(49.5, 123.5, 90);
+            flower2 = poseFactory.of(51.5, 116.5, 90);
             intakeFlower = poseFactory.of(49.5, 128.5, 90);
-            launch = poseFactory.of(58.5, 128.5, 270);
+            launch = poseFactory.of(58.5, 118.5, 270);
             parkPose = poseFactory.of(12.5, 118.5, 90);
 
 
@@ -166,7 +168,7 @@ public class WaitforallianceAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(3200);
+        launcher.setLauncherRpm(4000);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
         scrabbler = new Scrabbler(hardwareMap);
     }
