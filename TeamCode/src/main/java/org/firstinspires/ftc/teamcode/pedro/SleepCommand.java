@@ -12,7 +12,7 @@ import java.util.Collections;
 import java.util.Set;
 
 public class SleepCommand implements Command {
-    private Timer timer;
+    private final Timer timer;
 
     public SleepCommand(double seconds) {
         timer = new Timer(seconds);
