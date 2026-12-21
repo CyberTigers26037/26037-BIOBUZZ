@@ -78,7 +78,7 @@ public class NextToGardenAuto extends OpMode {
                 new SleepCommand(3.0),
                 transfer.getStartTransferCommand(),
                 intake.getStartIntakeCommand(),
-                new SleepCommand(3.0),
+                new SleepCommand(2.0),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
@@ -104,7 +104,7 @@ public class NextToGardenAuto extends OpMode {
             startPose = poseFactory.of(32.5, 10.5, 90);
             garden = poseFactory.of(10.5, 22.5, 270);
             gardenIntake = poseFactory.of(9.5, 15.5, 270);
-            parkPose = poseFactory.of(10.5, 93.5, 90);
+            parkPose = poseFactory.of(12.5, 93.5, 90);
             controlPoint1 = poseFactory.of(33.5, 49.5, 0);
         }
     }
@@ -124,7 +124,7 @@ public class NextToGardenAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(4000);
+        launcher.setLauncherRpm(4020);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
         scrabbler = new Scrabbler(hardwareMap);
     }

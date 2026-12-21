@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.autos;
 
-import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -56,8 +55,8 @@ public class ParkingAuto extends OpMode {
 
         }
         else {
-            startPose = poseFactory.of(24, 135, 270);
-            parkPose = poseFactory.of(14, 122, 270);
+            startPose = poseFactory.of(9.5, 133.5, 0);
+            parkPose = poseFactory.of(9.5, 122.5, 0);
         }
     }
 

@@ -37,13 +37,13 @@ public class FrontOfHiveAuto extends OpMode {
 
     // Poses
     private Pose startPose;
-    private Pose controlepoint1;
+    private Pose controlePoint1;
     private Pose parkPose;
 
     // Path methods
 
-    private Path startPoseToParkpose() {
-        return curve(startPose, controlepoint1, parkPose).linear(startPose, parkPose);
+    private Path startPoseToParkPose() {
+        return curve(startPose, controlePoint1, parkPose).linear(startPose, parkPose);
     }
 
     private Command autoRoutine() {
@@ -59,7 +59,7 @@ public class FrontOfHiveAuto extends OpMode {
                 intake.getStopIntakeCommand(),
                 new SleepCommand(3.0),
                 transfer.getStopTransferCommand(),
-                follow(follower, startPoseToParkpose())
+                follow(follower, startPoseToParkPose())
 
         );
     }
@@ -67,13 +67,13 @@ public class FrontOfHiveAuto extends OpMode {
     private void setUpPoses() {
         if (isBlueAlliance) {
             startPose = poseFactory.of(82, 131, 270);
-            controlepoint1 = poseFactory.of(119, 107, 270);
+            controlePoint1 = poseFactory.of(119, 107, 270);
             parkPose = poseFactory.of(127, 47, 270);
 
         } else {
             startPose = poseFactory.of(59.5, 10.5, 90);
-            controlepoint1 = poseFactory.of(12.5, 93.5, 90);
-            parkPose = poseFactory.of(12.5, 93.5, 90);
+            controlePoint1 = poseFactory.of(22.5, 34.5, 90);
+            parkPose = poseFactory.of(14.5, 94.5, 90);
         }
     }
 
