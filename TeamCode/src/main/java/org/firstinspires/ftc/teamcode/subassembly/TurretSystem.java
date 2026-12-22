@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.config.DebugConfig;
+import org.firstinspires.ftc.teamcode.config.RobotConfig;
 
 
 public class TurretSystem {
@@ -21,8 +22,12 @@ public class TurretSystem {
     private double turretAngle = 90;
 
     public TurretSystem (HardwareMap hardwareMap) {
-        launcherTurret = new LauncherTurret(hardwareMap, true);
-
+        if (RobotConfig.hasNewLauncher()) {
+            launcherTurret = new LauncherTurretWithOverdrive(hardwareMap, true);
+        }
+        else {
+            launcherTurret = new LauncherTurretWithLimitSwitch(hardwareMap, true);
+        }
         startLauncherCommand = instant(this::startLauncher);
         stopLauncherCommand = instant(this::stopLauncher);
         waitForLauncherInitCommand = Command.build()
