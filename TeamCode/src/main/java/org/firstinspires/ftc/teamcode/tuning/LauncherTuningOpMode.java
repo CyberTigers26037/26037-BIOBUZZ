@@ -1,4 +1,4 @@
-/*package org.firstinspires.ftc.teamcode.tuning;
+package org.firstinspires.ftc.teamcode.tuning;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 @Configurable
@@ -23,9 +24,9 @@ public class LauncherTuningOpMode extends OpMode {
     private static final double MOTOR_TICKS_PER_REVOLUTION = 28;
     private static final double SECONDS_PER_MINUTE = 60;
 
-    public static double P = 10;
-    public static double I = 3;
-    public static double D = 0;
+    public static double P = 260;
+    public static double I = 16;
+    public static double D = 26;
     public static double F = 0;
 
     private MotorSelection currentMotorSelection;
@@ -45,6 +46,7 @@ public class LauncherTuningOpMode extends OpMode {
         motor = hardwareMap.get(DcMotorEx.class, motorSelection == MotorSelection.FLYWHEEL1 ? "flywheelMotor1" : "flywheelMotor2");
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setDirection(DcMotorSimple.Direction.REVERSE);
         PIDFCoefficients pidf = motor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
         P = pidf.p;
         I = pidf.i;
@@ -124,4 +126,3 @@ public class LauncherTuningOpMode extends OpMode {
         return (int)(tps / MOTOR_TICKS_PER_REVOLUTION * SECONDS_PER_MINUTE);
     }
 }
-*/
