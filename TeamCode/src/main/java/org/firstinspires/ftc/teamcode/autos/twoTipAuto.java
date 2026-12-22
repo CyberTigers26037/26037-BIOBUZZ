@@ -9,7 +9,6 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -51,6 +50,9 @@ public class twoTipAuto extends OpMode {
     private Pose intakeFlower;
     private Pose launch;
     private Pose startLaunch;
+    private Pose back;
+    private Pose forth;
+
 
 
 
@@ -62,13 +64,13 @@ public class twoTipAuto extends OpMode {
         return line(garden, gardenIntake).linear(garden, gardenIntake);
     }
     private Path gardenIntakeToStartLaunch() {
-        return curve(gardenIntake, startLaunch).linear(gardenIntake, startLaunch);
+        return line(gardenIntake, startLaunch).linear(gardenIntake, startLaunch);
     }
     private Path startLauncherToArmDropPose() {
-        return curve(startLaunch, armDropPose).linear(startLaunch, armDropPose);
+        return line(startLaunch, armDropPose).linear(startLaunch, armDropPose);
     }
     private Path armDropPoseToFlower() {
-        return curve(armDropPose, flower).linear(armDropPose, flower);
+        return line(armDropPose, flower).linear(armDropPose, flower);
     }
     private Path flowerToFlower2() {
         return line(flower,  flower2).linear(flower,  flower2);
@@ -112,7 +114,7 @@ public class twoTipAuto extends OpMode {
                 follow(follower, startToGarden()),
                 intake.getStartIntakeCommand(),
                 follow(follower, gardenToGardenIntake()),
-                new SleepCommand(3.0),
+                new SleepCommand(1.0),
                 intake.getStopIntakeCommand(),
                 follow(follower, gardenIntakeToStartLaunch()),
                 // Other side of the Feild
@@ -132,7 +134,7 @@ public class twoTipAuto extends OpMode {
                 new SleepCommand(0.5),
                 follow(follower, flower2ToIntakeFlower()),
                 intake.getStartIntakeCommand(),
-                new SleepCommand(2.0),
+                new SleepCommand(1.0),
                 follow(follower, intakeFlowerToFlower2()),
                 follow(follower, flower2ToIntakeFlower()),
                 new SleepCommand(1.0),
@@ -146,11 +148,12 @@ public class twoTipAuto extends OpMode {
                 new SleepCommand(2.0),
                 intake.getStartIntakeCommand(),
                 transfer.getStartTransferCommand(),
-                new SleepCommand(3.0),
+                new SleepCommand(2.0),
                 transfer.getStopTransferCommand(),
                 launcher.getStopLauncherCommand(),
                 intake.getStopIntakeCommand(),
                 follow(follower, launchToparkPose())
+                // isBlue?
         );
     }
 
@@ -163,7 +166,7 @@ public class twoTipAuto extends OpMode {
             armDropPose = poseFactory.of(108, 18, 90);
             flower = poseFactory.of(90, 34, 270);
             flower2 = poseFactory.of(90, 25, 270);
-            intakeFlower = poseFactory.of(89, 17, 270);
+            intakeFlower = poseFactory.of(89, 15, 270);
             launch = poseFactory.of(108, 9, 90);
             parkPose = poseFactory.of(129, 23, 180);
         }

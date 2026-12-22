@@ -124,7 +124,7 @@ public class NextToGardenAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(4020);
+        launcher.setLauncherRpm(4000);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
         scrabbler = new Scrabbler(hardwareMap);
     }

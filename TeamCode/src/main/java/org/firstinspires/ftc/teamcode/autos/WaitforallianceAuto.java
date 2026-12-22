@@ -90,7 +90,7 @@ public class WaitforallianceAuto extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 scrabbler.getRaiseCommand(),
-                new SleepCommand(7.0),
+                new SleepCommand(4.0),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
