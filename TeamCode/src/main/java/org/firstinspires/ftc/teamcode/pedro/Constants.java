@@ -77,71 +77,8 @@ public class Constants {
         }
     );
 
-    public static CoaxialPodConfig leftFront = new CoaxialPodConfig(
-            c -> {
-                c.name.set("swerveLeftFront");
-                c.motorName.set("lf");
-                c.servoName.set("lfTurn");
-                c.servoEncoderName.set("lfTurnEncoder");
-                c.turnController.set(new SwervePIDFController("lf", 0.35, 0.0, 0.0325, 0.07, 0.03,  0.4));
-                c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.analogMinVoltage.set(0.006);
-                c.analogMaxVoltage.set(3.212);
-                c.podOffset.set(Vector2D.cartesian(1675,1515 ));
-                c.angleOffsetRad.set(Math.toRadians(277.9));
-                c.encoderReversed.set(true);
-            }
-    );
-
-    public static CoaxialPodConfig rightFront = new CoaxialPodConfig(
-            c -> {
-                c.name.set("swerveRightFront");
-                c.motorName.set("rf");
-                c.servoName.set("rfTurn");
-                c.servoEncoderName.set("rfTurnEncoder");
-                c.turnController.set(new SwervePIDFController("rf", 0.35, 0.0, 0.0325, 0.08, 0.03, 0.4));
-                c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.analogMinVoltage.set(0.004);
-                c.analogMaxVoltage.set(3.199);
-                c.podOffset.set(Vector2D.cartesian(1675,-1515 ));
-                c.angleOffsetRad.set(Math.toRadians(218.7));
-                c.encoderReversed.set(true);
-            }
-    );
-
-    public static CoaxialPodConfig leftBack = new CoaxialPodConfig(
-            c -> {
-                c.name.set("swerveLeftBack");
-                c.motorName.set("lb");
-                c.servoName.set("lbTurn");
-                c.servoEncoderName.set("lbTurnEncoder");
-                c.turnController.set(new SwervePIDFController("lb", 0.35, 0.0, 0.0325, 0.11, 0.03, 0.4));
-                c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.analogMinVoltage.set(0.004);
-                c.analogMaxVoltage.set(3.199);
-                c.podOffset.set(Vector2D.cartesian(-1675,1515 ));
-                c.angleOffsetRad.set(Math.toRadians(301.5));
-                c.encoderReversed.set(true);
-            }
-    );
-
-    public static CoaxialPodConfig rightBack = new CoaxialPodConfig(
-            c -> {
-                c.name.set("swerveRightBack");
-                c.motorName.set("rb");
-                c.servoName.set("rbTurn");
-                c.servoEncoderName.set("rbTurnEncoder");
-                c.turnController.set(new SwervePIDFController("rb", 0.35, 0.0, 0.0325, 0.09, 0.03, 0.4));
-                c.driveDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.servoDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.analogMinVoltage.set(0.002);
-                c.analogMaxVoltage.set(3.219);
-                c.podOffset.set(Vector2D.cartesian(-1675,-1515 ));
-                c.angleOffsetRad.set(Math.toRadians(334.4));
-                c.encoderReversed.set(true);
-            }
-    );
+    public static CoaxialPodConfig leftFront = RobotConfig.getLeftFrontCoaxialPodConfig();
+    public static CoaxialPodConfig rightFront = RobotConfig.getRightFrontCoaxialPodConfig();
+    public static CoaxialPodConfig leftBack = RobotConfig.getLeftBackCoaxialPodConfig();
+    public static CoaxialPodConfig rightBack = RobotConfig.getRightBackCoaxialPodConfig();
 }
