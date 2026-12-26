@@ -14,11 +14,6 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 @SuppressWarnings("unused")
 @TeleOp(group = "Test")
 public class LauncherTuningOpMode extends OpMode {
-    private enum MotorSelection {
-        FLYWHEEL1,
-        FLYWHEEL2
-    }
-
     private static final int MIN_RPM =  100;
     private static final int MAX_RPM = 6000;
     private static final double MOTOR_TICKS_PER_REVOLUTION = 28;
@@ -29,7 +24,6 @@ public class LauncherTuningOpMode extends OpMode {
     public static double D = 26;
     public static double F = 0;
 
-    private MotorSelection currentMotorSelection;
     private TelemetryManager telemetryM;
     private int motorRpm = 3000;
 
@@ -37,13 +31,13 @@ public class LauncherTuningOpMode extends OpMode {
 
     @Override
     public void init() {
-        initMotor(MotorSelection.FLYWHEEL1);
+        initMotor();
 
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
     }
 
-    private void initMotor(MotorSelection motorSelection) {
-        motor = hardwareMap.get(DcMotorEx.class, motorSelection == MotorSelection.FLYWHEEL1 ? "flywheelMotor1" : "flywheelMotor2");
+    private void initMotor() {
+        motor = hardwareMap.get(DcMotorEx.class, "flywheelMotor");
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -53,18 +47,10 @@ public class LauncherTuningOpMode extends OpMode {
         D = pidf.d;
         F = pidf.f;
         motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
-        this.currentMotorSelection = motorSelection;
     }
 
     @Override
     public void loop() {
-        MotorSelection newMotorSelection = currentMotorSelection;
-        if (gamepad1.xWasPressed()) newMotorSelection = MotorSelection.FLYWHEEL1;
-        if (gamepad1.yWasPressed()) newMotorSelection = MotorSelection.FLYWHEEL2;
-        if (newMotorSelection != currentMotorSelection) {
-            initMotor(newMotorSelection);
-        }
-
         if (gamepad1.dpadDownWasPressed()) {
             motorRpm -= 100;
         }
@@ -74,7 +60,6 @@ public class LauncherTuningOpMode extends OpMode {
 
         telemetry.addLine("DPAD Up/Down to adjust Target RPM");
         telemetry.addLine("Right Trigger to run motor");
-        telemetry.addLine("X to tune Motor 1, Y to tune Motor 2");
         telemetry.addLine();
 
         PIDFCoefficients pidf = motor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
