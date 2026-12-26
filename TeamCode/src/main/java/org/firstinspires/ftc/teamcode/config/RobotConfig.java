@@ -40,7 +40,7 @@ public class RobotConfig {
     private static int scrabblerUpAngle = 84;
     private static int scrabblerDownAngle = 247;
     private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
-    private static double turretOffsetAngle = -9.1;
+    private static double turretOffsetAngle = 0;
     private static boolean hasNewLauncher = true;
 
 

@@ -33,6 +33,7 @@ public class LimelightLocalizer {
         numberPlateSensor = new NumberPlateSensor(hardwareMap);
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         limelight.pipelineSwitch(0);
+        limelight.start();
     }
     private FIELD_HALF getFieldHalf(Pose robotPose) {
         if(robotPose.y() >= 72) {
