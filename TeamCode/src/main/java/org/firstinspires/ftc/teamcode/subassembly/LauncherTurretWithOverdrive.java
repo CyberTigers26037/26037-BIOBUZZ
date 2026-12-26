@@ -5,19 +5,17 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.config.RobotConfig;
 import org.firstinspires.ftc.teamcode.servos.AxonServo;
+import org.firstinspires.ftc.teamcode.servos.AxonTurret;
 
 public class LauncherTurretWithOverdrive implements LauncherTurret {
     // Device Config Constants
-    private static final double SERVO_DEG_PER_TURRET_DEG = 2.75 / 3.2;
-
-
-    private final AxonServo turretServo;
+    private final AxonTurret turretServo;
     private final ArtifactLauncher launcher;
 
     public LauncherTurretWithOverdrive(HardwareMap hardwareMap, boolean isMotorReversed) {
         Servo servo = hardwareMap.get(Servo.class, "turretServo");
 
-        turretServo = new AxonServo(servo, null,  false);
+        turretServo = new AxonTurret(servo);
         launcher = new ArtifactLauncher(hardwareMap, "flywheelMotor", isMotorReversed);
         init();
     }
@@ -37,7 +35,7 @@ public class LauncherTurretWithOverdrive implements LauncherTurret {
 
         angle += RobotConfig.getTurretOffsetAngle();
 
-        turretServo.setTargetAngle(angle * SERVO_DEG_PER_TURRET_DEG);
+        turretServo.setAngle(angle);
     }
 
     public int getMotorRpm() {
