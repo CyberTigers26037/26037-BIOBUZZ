@@ -40,7 +40,7 @@ public class RobotConfig {
     private static int scrabblerUpAngle = 84;
     private static int scrabblerDownAngle = 247;
     private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
-    private static double turretOffsetAngle = -1.8;
+    private static double turretOffsetAngle = -9.1;
     private static boolean hasNewLauncher = true;
 
 
@@ -277,6 +277,7 @@ public class RobotConfig {
         yPodOffset = -194.5;
         xPodDirection = GoBildaPinpointDriver.EncoderDirection.REVERSED;
         yPodDirection = GoBildaPinpointDriver.EncoderDirection.REVERSED;
+        turretOffsetAngle = -9.1;
 
         foresightConfig = new ForesightConfig(
                 c -> {

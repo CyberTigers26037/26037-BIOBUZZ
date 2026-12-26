@@ -15,6 +15,7 @@ public class AxonTurret {
 
     public AxonTurret(Servo servo) {
         this.servo = servo;
+        this.servo.setDirection(Servo.Direction.REVERSE);
         setServoRange();
     }
 

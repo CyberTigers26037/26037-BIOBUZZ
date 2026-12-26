@@ -34,7 +34,7 @@ public class ArtifactLauncher {
             flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         }
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelMotor.setVelocityPIDFCoefficients(10, 3, 0, 0);
+        flywheelMotor.setVelocityPIDFCoefficients(260, 16, 26, 0);
         flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
     }

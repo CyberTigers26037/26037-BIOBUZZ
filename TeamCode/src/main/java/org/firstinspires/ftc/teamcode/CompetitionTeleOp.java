@@ -253,6 +253,7 @@ public class CompetitionTeleOp extends OpMode {
         turretSystem.outputTelemetry(telemetry);
         hiveTargeting.outputTelemetry(telemetry);
 
+
         loopCount++;
         telemetry.addData("Average Loop Time (ms)", loopTimer.milliseconds() / loopCount);
         
