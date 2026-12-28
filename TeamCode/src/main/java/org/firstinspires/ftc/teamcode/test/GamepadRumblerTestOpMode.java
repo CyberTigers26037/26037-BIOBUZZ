@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.subassembly.GamepadRumbler;
 import org.firstinspires.ftc.teamcode.util.Timer;
-
+@SuppressWarnings("unused")
 @TeleOp
 public class GamepadRumblerTestOpMode extends OpMode {
     private Timer opmodeTimer = new Timer (110);

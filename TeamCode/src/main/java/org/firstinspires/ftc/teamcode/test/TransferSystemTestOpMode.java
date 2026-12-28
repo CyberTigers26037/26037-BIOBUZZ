@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subassembly.TransferSystem;
 
-
+@SuppressWarnings("unused")
 @TeleOp(name = "TransferTestOpMode", group = "Test")
 public class TransferSystemTestOpMode extends OpMode {
     private TransferSystem transfer;

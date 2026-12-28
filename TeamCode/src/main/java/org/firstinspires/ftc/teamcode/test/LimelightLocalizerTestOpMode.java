@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subassembly.LimelightLocalizer;
 import org.firstinspires.ftc.teamcode.subassembly.NumberPlateSensor;
-
+@SuppressWarnings("unused")
 @TeleOp
 public class LimelightLocalizerTestOpMode extends OpMode {
 
