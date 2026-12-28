@@ -11,9 +11,6 @@ public class DriveInputShaper{
         double dt = Math.min(timer.seconds(), 0.1);
         double step = MAX_RATE * dt;
         timer.reset();
-//        forward = rawForward * Math.abs(rawForward) * dt;
-//        strafe = rawStrafe * Math.abs(rawStrafe) * dt;
-//        turn = rawTurn * Math.abs(rawTurn) * dt;
         forward += Range.clip(rawForward * Math.abs(rawForward) -forward, -step, step);
         strafe += Range.clip(rawStrafe * Math.abs(rawStrafe) -strafe, -step, step);
         turn += Range.clip(rawTurn * Math.abs(rawTurn) -turn, -step, step);

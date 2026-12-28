@@ -13,8 +13,8 @@ public class TransferSystem {
     private boolean isRunningPollen;
 
     private boolean isRunningNectar;
-    private Command startTransferCommand;
-    private Command stopTransferCommand;
+    private final Command startTransferCommand;
+    private final Command stopTransferCommand;
 
     public TransferSystem(HardwareMap hwMap) {
         startTransferCommand = instant(() -> startPollenTransfer());

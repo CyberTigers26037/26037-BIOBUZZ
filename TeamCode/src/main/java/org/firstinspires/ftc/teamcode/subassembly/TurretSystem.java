@@ -90,6 +90,7 @@ public class TurretSystem {
         int newRpm = 3800;
 
         if (distanceToTarget > 60) {
+            // need to do testing to replace these numbers.
             newRpm = 3800;
         } else if(distanceToTarget > 50) {
             newRpm = 3800;
