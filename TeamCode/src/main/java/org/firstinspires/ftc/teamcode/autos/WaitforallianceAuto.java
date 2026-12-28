@@ -34,7 +34,7 @@ public class WaitforallianceAuto extends OpMode {
     private TurretSystem launcher;
     private TransferSystem transfer;
     private HiveTargeting hiveTargeting;
-    private Scrabbler scrabbler;
+    //private Scrabbler scrabbler;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     protected boolean isBlueAlliance;
@@ -89,7 +89,7 @@ public class WaitforallianceAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRetractCommand(),
+               // scrabbler.getRetractCommand(),
                 new SleepCommand(4.0),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
@@ -104,7 +104,7 @@ public class WaitforallianceAuto extends OpMode {
                 intake.getStopIntakeCommand(),
                 follow(follower, armDropToFlower()),
                 follow(follower, flowerToFlower2()),
-                scrabbler.getExtendCommand(),
+                //scrabbler.getExtendCommand(),
                 new SleepCommand(0.5),
                 follow(follower, flower2ToIntakeFlower()),
                 intake.getStartIntakeCommand(),
@@ -115,7 +115,7 @@ public class WaitforallianceAuto extends OpMode {
                 follow(follower, intakeFlowerToFlower2()),
                 new SleepCommand(1.0),
                 intake.getStopIntakeCommand(),
-                scrabbler.getRetractCommand(),
+               // scrabbler.getRetractCommand(),
                 follow(follower, flower2ToLaunch()),
                 startAutoTarget(),
                 launcher.getStartLauncherCommand(),
@@ -170,7 +170,7 @@ public class WaitforallianceAuto extends OpMode {
         transfer = new TransferSystem(hardwareMap);
         launcher.setLauncherRpm(4000);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
-        scrabbler = new Scrabbler(hardwareMap);
+      //  scrabbler = new Scrabbler(hardwareMap);
     }
 
     @Override

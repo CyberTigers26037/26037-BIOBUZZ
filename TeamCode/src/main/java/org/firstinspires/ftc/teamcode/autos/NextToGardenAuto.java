@@ -33,7 +33,7 @@ public class NextToGardenAuto extends OpMode {
     private TransferSystem transfer;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private HiveTargeting hiveTargeting;
-    private Scrabbler scrabbler;
+   // private Scrabbler scrabbler;
 
     protected boolean isBlueAlliance;
 
@@ -71,7 +71,7 @@ public class NextToGardenAuto extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRetractCommand(),
+                //scrabbler.getRetractCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
@@ -85,7 +85,7 @@ public class NextToGardenAuto extends OpMode {
                 follow(follower, startToGarden()),
                 intake.getStartIntakeCommand(),
                 follow(follower, gardenToGardenIntake()),
-                new SleepCommand(3.0),
+                new SleepCommand(2.0),
                 follow(follower, gardenIntakeToPark()),
                 intake.getStopIntakeCommand()
         );
@@ -124,9 +124,9 @@ public class NextToGardenAuto extends OpMode {
         intake = new Intake(hardwareMap);
         launcher = new TurretSystem(hardwareMap);
         transfer = new TransferSystem(hardwareMap);
-        launcher.setLauncherRpm(4000);
+        launcher.setLauncherRpm(3625);
         hiveTargeting = new HiveTargeting(hardwareMap, follower);
-        scrabbler = new Scrabbler(hardwareMap);
+       // scrabbler = new Scrabbler(hardwareMap);
     }
 
     @Override

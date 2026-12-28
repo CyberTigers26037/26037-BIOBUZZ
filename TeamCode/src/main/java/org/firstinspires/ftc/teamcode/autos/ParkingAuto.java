@@ -31,7 +31,7 @@ public class ParkingAuto extends OpMode {
     private Pose startPose;
 
     private  Pose parkPose;
-    private Scrabbler scrabbler;
+  //  private Scrabbler scrabbler;
 
     // Path methods
     private Path startToparkpose() {
@@ -40,7 +40,7 @@ public class ParkingAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRetractCommand(),
+             //   scrabbler.getRetractCommand(),
                 new SleepCommand(1.0),
                 follow(follower, startToparkpose())
         );
@@ -72,7 +72,7 @@ public class ParkingAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
-        scrabbler = new Scrabbler(hardwareMap);
+       // scrabbler = new Scrabbler(hardwareMap);
     }
 
     @Override
