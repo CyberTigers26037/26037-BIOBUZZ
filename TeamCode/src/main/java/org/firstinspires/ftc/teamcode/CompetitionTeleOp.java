@@ -44,24 +44,20 @@ public class CompetitionTeleOp extends OpMode {
         I2C
             Port 0 : imu
             port 1 : pinpoint (goBUILDA pinpoint Odomitry Computer)
-
+        USB
+            USB3.0 ;limelight,
     Expansion hub
         Motors
-            Port 0 : flywheelMotorPollen (GoBILDA 5202/3/4 series)
-            Port 1 : flywheelMotorNectar (GoBILDA 5202/3/4 series)
+            Port 0 : flywheelMotor (GoBILDA 5202/3/4 series)
             Port 2 : intakeMotor (GoBILDA 5202/3/4 series)
-            Port 3 : pollenTransferMotor (GoBILDA 5202/3/4 series)
+            Port 3 : transferMotor (GoBILDA 5202/3/4 series)
         Servos
-            Port 0 : turretServoPollen (Continuous Rotation Servo)
-            Port 1 : turretServoNectar (Continuous Rotation Servo)
+            Port 0 : turretServo (Servo)
             Port 2 : light (Servo)
+            Port 4 : frontScrabbler (Servo)
+            Port 5 : backScrabbler (Servo)
         Digital Devices
-            Port 0 : turretSwitchNectar (Digital Device)
-            Port 1 : turretSwitchPollen (Digital Device)
             Port 2 : numberPlatesensor (REV Touch Sensor)
-        Analog input Devise
-            Port 0 : turretEncodeePollen (Analog input)
-            Port 1 : turretEncoderNectar (Analog input)
      */
 
     private ElapsedTime loopTimer;

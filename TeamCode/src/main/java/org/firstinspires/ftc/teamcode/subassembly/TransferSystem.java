@@ -20,7 +20,7 @@ public class TransferSystem {
         startTransferCommand = instant(() -> startPollenTransfer());
         stopTransferCommand = instant(() -> stopPollenTransfer());
 
-        pollenTransferMotor = hwMap.get(DcMotor.class, "pollenTransferMotor");
+        pollenTransferMotor = hwMap.get(DcMotor.class, "transferMotor");
         pollenTransferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     }
