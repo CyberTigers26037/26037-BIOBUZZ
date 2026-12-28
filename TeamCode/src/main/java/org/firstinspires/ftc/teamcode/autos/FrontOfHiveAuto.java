@@ -48,7 +48,7 @@ public class FrontOfHiveAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 new SleepCommand(3.0),

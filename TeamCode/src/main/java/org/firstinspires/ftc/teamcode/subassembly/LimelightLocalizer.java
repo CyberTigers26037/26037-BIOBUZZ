@@ -54,7 +54,7 @@ public class LimelightLocalizer {
             }
         }
         else {
-            if (fieldHalf == FIELD_HALF.SCORING) {
+            if (fieldHalf == FIELD_HALF.AUDIENCE) {
                 return RED_AUDIENCE_PIPELINE;
             }
             else {

@@ -100,7 +100,7 @@ public class twoTipAuto extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),
@@ -130,7 +130,7 @@ public class twoTipAuto extends OpMode {
                 intake.getStopIntakeCommand(),
                 follow(follower, armDropPoseToFlower()),
                 follow(follower, flowerToFlower2()),
-                scrabbler.getLowerCommand(),
+                scrabbler.getExtendCommand(),
                 new SleepCommand(0.5),
                 follow(follower, flower2ToIntakeFlower()),
                 intake.getStartIntakeCommand(),
@@ -141,7 +141,7 @@ public class twoTipAuto extends OpMode {
                 follow(follower, intakeFlowerToFlower2()),
                 new SleepCommand(1.0),
                 intake.getStopIntakeCommand(),
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 follow(follower, flower2ToLaunch()),
                 startAutoTarget(),
                 launcher.getStartLauncherCommand(),

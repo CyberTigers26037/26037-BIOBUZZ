@@ -37,9 +37,9 @@ public class RobotConfig {
     private static CoaxialPodConfig leftBackCoaxialPodConfig;
     private static CoaxialPodConfig rightBackCoaxialPodConfig;
 
-    private static int scrabblerUpAngle = 84;
-    private static int scrabblerDownAngle = 247;
-    private static int scrabblerZeroAngle = 180; // DO NOT CHANGE
+    private static double scrabblerRetractPosition = 0.0;
+    private static double scrabblerExtendPosition = 1.0;
+    private static double scrabblerZeroPosition = 0.0; // DO NOT CHANGE
     private static double turretOffsetAngle = 0;
     private static boolean hasNewLauncher = true;
 
@@ -373,8 +373,8 @@ public class RobotConfig {
                 }
         );
 
-        scrabblerUpAngle = 80;
-        scrabblerDownAngle = 243;
+        scrabblerRetractPosition = 80;
+        scrabblerExtendPosition = 243;
         hasNewLauncher = true;
     }
 
@@ -466,22 +466,22 @@ public class RobotConfig {
         return mecanumFrontRightMotorDirection;
     }
 
-    public static int getScrabblerUpAngle() {
+    public static double getScrabblerRetractPosition() {
         init();
 
-        return scrabblerUpAngle;
+        return scrabblerRetractPosition;
     }
 
-    public static int getScrabblerDownAngle() {
+    public static double getScrabblerExtendPosition() {
         init();
 
-        return scrabblerDownAngle;
+        return scrabblerExtendPosition;
     }
 
-    public static int getScrabblerZeroAngle() {
+    public static double getScrabblerZeroPosition() {
         init();
 
-        return scrabblerZeroAngle;
+        return scrabblerZeroPosition;
     }
 
     public static double getTurretOffsetAngle() {

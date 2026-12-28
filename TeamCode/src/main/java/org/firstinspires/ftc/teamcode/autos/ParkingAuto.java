@@ -40,7 +40,7 @@ public class ParkingAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 new SleepCommand(1.0),
                 follow(follower, startToparkpose())
         );

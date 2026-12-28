@@ -89,7 +89,7 @@ public class WaitforallianceAuto extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 new SleepCommand(4.0),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
@@ -104,7 +104,7 @@ public class WaitforallianceAuto extends OpMode {
                 intake.getStopIntakeCommand(),
                 follow(follower, armDropToFlower()),
                 follow(follower, flowerToFlower2()),
-                scrabbler.getLowerCommand(),
+                scrabbler.getExtendCommand(),
                 new SleepCommand(0.5),
                 follow(follower, flower2ToIntakeFlower()),
                 intake.getStartIntakeCommand(),
@@ -115,7 +115,7 @@ public class WaitforallianceAuto extends OpMode {
                 follow(follower, intakeFlowerToFlower2()),
                 new SleepCommand(1.0),
                 intake.getStopIntakeCommand(),
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 follow(follower, flower2ToLaunch()),
                 startAutoTarget(),
                 launcher.getStartLauncherCommand(),
