@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subassembly.HiveAprilTagLimelight;
 
+@SuppressWarnings("unused")
 @TeleOp(name="LimelightTestOpMode", group = "Test")
 public class LimelightTestOpMode extends OpMode {
     private HiveAprilTagLimelight limelight;

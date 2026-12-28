@@ -3,55 +3,74 @@ package org.firstinspires.ftc.teamcode.subassembly;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.robot.Robot;
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.ServoControllerEx;
 
 import org.firstinspires.ftc.teamcode.config.RobotConfig;
-import org.firstinspires.ftc.teamcode.servos.AxonServo;
-
 public class Scrabbler {
-    private static final int UP_ANGLE = RobotConfig.getScrabblerUpAngle();
-    private static final int DOWN_ANGLE = RobotConfig.getScrabblerDownAngle();
-    private static final int ZERO_ANGLE = RobotConfig.getScrabblerZeroAngle();
-    private final AxonServo servo;
-    private final Command lowerCommand;
-    private final Command raiseCommand;
+    private static final double RETRACT_POSITION = RobotConfig.getScrabblerRetractPosition();
+    private static final double EXTEND_POSITION = RobotConfig.getScrabblerExtendPosition();
+    private static final double ZERO_POSITION = RobotConfig.getScrabblerZeroPosition();
+    private static final double MIN_PWM = 850;
+    private static final double MAX_PWM = 2088;
+    private final Servo frontServo;
+    private final Servo backServo;
+
+    private final Command extendCommand;
+    private final Command retractCommand;
     private boolean isRunning;
 
     public Scrabbler(HardwareMap hardwareMap) {
-        Servo servo = hardwareMap.get(Servo.class, "scrabbler");
-        this.servo = new AxonServo(servo, null, false);
-        lowerCommand = instant(this::lower);
-        raiseCommand = instant(this::raise);
+        frontServo = hardwareMap.get(Servo.class, "frontScrabbler");
+        backServo = hardwareMap.get(Servo.class, "backScrabbler");
+        setServoRange(frontServo);
+        setServoRange(backServo);
+        extendCommand = instant(this::extend);
+        retractCommand = instant(this::retract);
+    }
+    private void setServoRange(Servo servo) {
+        if(servo.getController() instanceof ServoControllerEx) {
+            ServoControllerEx controller = (ServoControllerEx) servo.getController();
+            controller.setServoPwmRange(
+                    servo.getPortNumber(),
+                    new PwmControl.PwmRange(MIN_PWM, MAX_PWM)
+            );
+        }
     }
 
     public void zero() {
-        servo.setTargetAngle(ZERO_ANGLE);
+        frontServo.setPosition(ZERO_POSITION);
+        backServo.setPosition(ZERO_POSITION);
     }
 
-    public void raise() {
-        servo.setTargetAngle(UP_ANGLE);
+    public void retract() {
+        frontServo.setPosition(RETRACT_POSITION);
+        backServo.setPosition(RETRACT_POSITION);
         isRunning = false;
     }
 
-    public void lower() {
-        servo.setTargetAngle(DOWN_ANGLE);
+    public void extend() {
+        frontServo.setPosition(EXTEND_POSITION);
+        backServo.setPosition(EXTEND_POSITION);
         isRunning = true;
     }
 
-    public void adjustAngle(double amount) {
-        servo.adjustTargetAngle(amount);
+    public void adjustPosition(double amount) {
+        double newPosition = frontServo.getPosition() + amount;
+        frontServo.setPosition(newPosition);
+        backServo.setPosition(newPosition);
     }
 
-    public double getAngle() {
-        return servo.getTargetAngle();
+    public double getPosition() {
+        return frontServo.getPosition();
     }
-    public Command getLowerCommand(){
-        return lowerCommand;
+    public Command getExtendCommand(){
+        return extendCommand;
     }
-    public Command getRaiseCommand(){
-        return raiseCommand;
+    public Command getRetractCommand(){
+        return retractCommand;
     }
 
     public boolean isRunning() {

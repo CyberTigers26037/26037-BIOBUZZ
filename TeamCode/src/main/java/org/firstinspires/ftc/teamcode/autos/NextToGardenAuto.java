@@ -71,7 +71,7 @@ public class NextToGardenAuto extends OpMode {
     }
     private Command autoRoutine() {
         return sequential(
-                scrabbler.getRaiseCommand(),
+                scrabbler.getRetractCommand(),
                 launcher.getWaitForLauncherInitCommand(),
                 launcher.getStartLauncherCommand(),
                 startAutoTarget(),

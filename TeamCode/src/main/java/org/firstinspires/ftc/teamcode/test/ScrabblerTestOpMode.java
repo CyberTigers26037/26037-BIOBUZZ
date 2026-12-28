@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subassembly.Scrabbler;
-
+@SuppressWarnings("unused")
 @TeleOp
 public class ScrabblerTestOpMode extends OpMode {
     private Scrabbler scrabbler;
@@ -18,20 +18,20 @@ public class ScrabblerTestOpMode extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.aWasPressed()) {
-            scrabbler.lower();
+            scrabbler.extend();
         }
 
         if (gamepad1.bWasPressed()) {
-            scrabbler.raise();
+            scrabbler.retract();
         }
 
         if (gamepad1.dpadUpWasPressed()) {
-            scrabbler.adjustAngle(+ 1);
+            scrabbler.adjustPosition(+ 0.01);
         }
 
         if (gamepad1.dpadDownWasPressed()) {
-            scrabbler.adjustAngle(-1);
+            scrabbler.adjustPosition(- 0.01);
         }
-        telemetry.addData("angle", scrabbler.getAngle());
+        telemetry.addData("position", scrabbler.getPosition());
     }
 }

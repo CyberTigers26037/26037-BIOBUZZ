@@ -96,7 +96,7 @@ public class CompetitionTeleOp extends OpMode {
     public void start() {
         driveShaper.reset();
         loopTimer.reset();
-        scrabbler.raise();
+        scrabbler.retract();
         opmodeTimer.start();
     }
     @Override
@@ -200,10 +200,10 @@ public class CompetitionTeleOp extends OpMode {
 
         if(gamepad1.bWasPressed()){
             if(!scrabbler.isRunning()){
-                scrabbler.lower();
+                scrabbler.extend();
             }
             else{
-                scrabbler.raise();
+                scrabbler.retract();
             }
         }
 
