@@ -43,6 +43,17 @@ public class TurretSystem {
         }
         launcherTurret.setTurretAngle(turretAngle);
         launcherTurret.loop();
+        if (isLauncherRunning()) {
+            if (isPollenLauncherAtTargetRpm()) {
+                NumberPlateLightingSystem.getInstance().overrideNumberPlateColor(NumberPlateLightingSystem.LightColor.GREEN);
+            }
+            else {
+                NumberPlateLightingSystem.getInstance().overrideNumberPlateColor(NumberPlateLightingSystem.LightColor.YELLOW);
+            }
+        }
+        else {
+            NumberPlateLightingSystem.getInstance().stopOverridingNumberPlateColor();
+        }
     }
 
 

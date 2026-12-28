@@ -12,14 +12,25 @@ import org.firstinspires.ftc.ftccommon.external.OnCreateEventLoop;
 
 @SuppressWarnings("unused")
 public class NumberPlateLightingSystem implements OpModeManagerNotifier.Notifications {
+    public enum LightColor{
+        NONE,
+        RED,
+        BLUE,
+        GREEN,
+        YELLOW
+    }
     private static NumberPlateLightingSystem instance;
 
     private static final double OFF = 0.0;
     private static final double BLUE = 0.611;
     private static final double RED = 0.279;
+    private static final double GREEN = 0.500;
+    private static final double YELLOW = 0.388;
 
 //    private boolean initialized;
     private Servo rgbLight;
+    private LightColor numberPlateColor;
+    private LightColor currentLightColor = LightColor.NONE;
 
     @OnCreateEventLoop
     public static void attachEventLoop(Context context, FtcEventLoop eventLoop) {
@@ -51,22 +62,36 @@ public class NumberPlateLightingSystem implements OpModeManagerNotifier.Notifica
         }
 
 //        initialized = true;
+        numberPlateColor = numberPlateSensor.isNumberPlateBlue() ? LightColor.BLUE: LightColor.RED;
 
-        setLightColor(numberPlateSensor.isNumberPlateBlue());
+
+        setLightColor(numberPlateColor, true);
     }
 
-    private void setLightColor(boolean isBlue) {
-        if (isBlue) {
+    private void setLightColor(LightColor lightColor, boolean force) {
+        if ((!force) && (lightColor == currentLightColor)) return;
+
+        if (lightColor == LightColor.BLUE) {
             rgbLight.setPosition(BLUE);
         }
-        else {
+        else if(lightColor == LightColor.RED){
             rgbLight.setPosition(RED);
         }
+        else if(lightColor == LightColor.GREEN){
+            rgbLight.setPosition(GREEN);
+        }
+        else if(lightColor == LightColor.YELLOW){
+            rgbLight.setPosition(YELLOW);
+        }
+        currentLightColor = lightColor;
     }
 
 
-    public void overrideNumberPlateColor(boolean isBlue) {
-        setLightColor(isBlue);
+    public void overrideNumberPlateColor(LightColor lightColor) {
+        setLightColor(lightColor, false);
+    }
+    public void stopOverridingNumberPlateColor() {
+        setLightColor(numberPlateColor, false);
     }
 
     @Override
