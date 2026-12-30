@@ -38,7 +38,7 @@ public class RobotConfig {
     private static CoaxialPodConfig rightBackCoaxialPodConfig;
 
     private static double scrabblerRetractPosition = 0.0;
-    private static double scrabblerExtendPosition = 1.0;
+    private static double scrabblerExtendPosition = 396.0;
     private static double scrabblerZeroPosition = 0.0; // DO NOT CHANGE
     private static double turretOffsetAngle = 0;
     private static boolean hasNewLauncher = true;

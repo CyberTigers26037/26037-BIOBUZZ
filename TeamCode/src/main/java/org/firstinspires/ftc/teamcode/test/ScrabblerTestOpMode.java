@@ -26,12 +26,14 @@ public class ScrabblerTestOpMode extends OpMode {
         }
 
         if (gamepad1.dpadUpWasPressed()) {
-            scrabbler.adjustPosition(+ 0.01);
+            scrabbler.adjustPosition(+ 10.0);
         }
 
         if (gamepad1.dpadDownWasPressed()) {
-            scrabbler.adjustPosition(- 0.01);
+            scrabbler.adjustPosition(- 10.0);
         }
+        scrabbler.update();
+        scrabbler.outputTelemetry(telemetry);
         telemetry.addData("position", scrabbler.getPosition());
     }
 }
