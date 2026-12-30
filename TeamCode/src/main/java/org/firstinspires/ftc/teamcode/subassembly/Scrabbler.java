@@ -4,16 +4,11 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PwmControl;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.CRServo;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.ServoControllerEx;
-import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.config.DebugConfig;
 import org.firstinspires.ftc.teamcode.config.RobotConfig;
 import org.firstinspires.ftc.teamcode.servos.RTPAxon;
 
@@ -45,8 +40,7 @@ public class Scrabbler {
 
 
     public void zero() {
-       // scrabblerServo.setPosition(ZERO_POSITION);
-        scrabblerServo.setTargetRotation(ZERO_POSITION);
+       retract();
     }
 
     public void retract() {
@@ -85,7 +79,7 @@ public class Scrabbler {
         return retractCommand;
     }
 
-    public boolean isRunning() {
+    public boolean isExtended() {
         return isRunning;
     }
 }

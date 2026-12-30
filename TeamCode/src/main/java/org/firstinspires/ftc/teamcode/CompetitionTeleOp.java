@@ -195,7 +195,7 @@ public class CompetitionTeleOp extends OpMode {
         }
 
         if(gamepad1.bWasPressed()){
-            if(!scrabbler.isRunning()){
+            if(!scrabbler.isExtended()){
                 scrabbler.extend();
             }
             else{
@@ -243,7 +243,7 @@ public class CompetitionTeleOp extends OpMode {
         processGunner();
         processDriver();
 
-
+        scrabbler.update();
         telemetry.addData("Auto Tracking",autoTracking);
         turretSystem.loop(gamepad2.right_stick_x);
         turretSystem.outputTelemetry(telemetry);
