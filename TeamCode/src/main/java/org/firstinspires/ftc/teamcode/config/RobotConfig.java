@@ -373,8 +373,6 @@ public class RobotConfig {
                 }
         );
 
-        scrabblerRetractPosition = 80;
-        scrabblerExtendPosition = 243;
         hasNewLauncher = true;
     }
 
